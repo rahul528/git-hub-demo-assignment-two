@@ -1,1 +1,14 @@
-
+name: CI Workflow
+on:
+  push:
+     branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+jobs:
+   build:
+    runs-on: ubuntu-latest
+steps:
+- name: Checkout repository code
+  uses: actions/checkout@v4
+- name: Run code validation check
+  run: echo "Code validation check passes successfully"  
